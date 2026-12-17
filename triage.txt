@@ -1,0 +1,24 @@
+# Project Design
+    A program that collects logs and collects valid and invalid input. At end of program prints a summary and analysis of lines collected as well as discarded.
+
+# The Problem
+    As outlined in $PROGRAM DESIGN$ above, we are attempting to invalidate incorrect lines and make sure that our program continues running even if lines are bad or invalid using Exceptions and get a good output as well as detect suspicious activity.
+
+# The Algorithm (Dynamic)
+    Note: Input format is: Time, Username, Result
+
+    1. Collect input
+
+    2. Seperate input into 3 variables because input format is seperated by commas
+
+    3. The Seperate line function is also gonna have to catch invalid inputs not sent in correct format.
+
+    4. Used exceptions to catch invalid formats in the Seperate line functions.
+
+    5. Function check_validity checks the validity of each argument passed in the format.
+
+    6. Validity of inputs has been verified and index of invalid lines has been added to a list to be outputted at the end
+
+    6.5. An output criteria is if a specific user has a login result of "Failed" three times or more, that user should be flagged. Another output criteria is the Busiest hour i.e hour with bussiest valid inputs
+
+    7. Values formatted now to output them according to specified format
