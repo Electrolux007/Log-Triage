@@ -1,29 +1,24 @@
 def main():
     sep_line()
     
-    
-    
 def sep_line():
     line_count = 0
     invalid_line_index = []
+    failed = {}
+    flagged_names = {}
     
     while True:
         try:
-            line = input()
-            valid_lines = line_count - len(invalid_line_index)
-        
+            line = input()        
             line_count += 1
             time, name, result = line.strip().split(",")
             
-            valid_time,valid_name,valid_result = check_validity(time, name, result)
-            
-            # lines_per_hour(valid_lines, )
-            
+            T, N, R = check_validity(time, name, result)
+            flagged(T, N, R, failed, flagged_names)
             continue
-        
+
         except ValueError:
             invalid_line_index.append(line_count)
-
 
         except EOFError:
             print(f"Total number of lines: {line_count}")
@@ -32,6 +27,9 @@ def sep_line():
                 print("None")
             else:
                 print("Invalid", *invalid_line_index)
+            for x in flagged_names:
+                print(f"Flagged: {x} ({flagged_names[x]})")
+            
             break
             
 
@@ -52,5 +50,18 @@ def check_validity(time, name, result):
         
         return time, name, result
         
+def flagged(time, name, result, failed, flagged_names):
+    if result == "fail":
+        if name not in failed:
+            failed[name] = 1
+        else:
+            for x in failed:
+                if x == name:
+                    failed[name] += 1
+            
+        for x in failed:
+            if failed[x] >= 3:
+                flagged_names[x] = failed[x]
+            
     
 main()

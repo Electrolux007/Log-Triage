@@ -19,6 +19,12 @@
 
     6. Validity of inputs has been verified and index of invalid lines has been added to a list to be outputted at the end
 
-    6.5. An output criteria is if a specific user has a login result of "Failed" three times or more, that user should be flagged. Another output criteria is the Busiest hour i.e hour with bussiest valid inputs
-
     7. Values formatted now to output them according to specified format
+
+    # PROBLEM SOLVED!
+
+
+    
+    # Optional Objectives (Side Quests)
+
+    1. Flag users with 3 "Fail" result in valid lines, as they might be trying to brute force the login. Complex algorithm involved and used dict manipulation.
