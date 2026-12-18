@@ -27,8 +27,12 @@ def sep_line():
                 print("None")
             else:
                 print("Invalid", *invalid_line_index)
-            for x in flagged_names:
-                print(f"Flagged: {x} ({flagged_names[x]})")
+            
+            if len(flagged_names) == 0:
+                print("Flagged: None")
+            else:
+                for x in flagged_names:
+                    print(f"Flagged: {x} ({flagged_names[x]})")
             
             break
             
